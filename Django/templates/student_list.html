@@ -1,28 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Students</title>
+```html
+{% extends 'base.html' %}
+
+{% block title %}
+Students
+{% endblock %}
+
+{% block content %}
 
 <style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, Helvetica, sans-serif;
-}
-
-body{
-    background:#f4f6f9;
-    padding:40px;
-}
-
-.container{
-    max-width:900px;
-    margin:auto;
-}
 
 h1{
     text-align:center;
@@ -98,55 +83,53 @@ tr:hover{
 
 </style>
 
-</head>
-
-<body>
-
-<div class="container">
-
 <h1>🎓 Students List</h1>
 
 <table>
 
-<tr>
-    <th>Name</th>
-    <th>Age</th>
-    <th>Email</th>
-</tr>
+    <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Email</th>
+    </tr>
 
-{% for student in students %}
-<tr>
+    {% for student in students %}
 
-    <td>{{ student.name }}</td>
-    <td>{{ student.age }}</td>
-    <td>{{ student.email }}</td>
+    <tr>
 
-</tr>
-{% empty %}
-<tr>
-    <td colspan="3">No students found.</td>
-</tr>
-{% endfor %}
+        <td>{{ student.name }}</td>
+        <td>{{ student.age }}</td>
+        <td>{{ student.email }}</td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="3">
+            No students found.
+        </td>
+    </tr>
+
+    {% endfor %}
 
 </table>
 
 <div class="buttons">
 
-    <a class="btn blue" href="{% url 'add_student' %}">
-        ➕ Add Student (Form)
+    <a class="btn blue" href="{% url 'Django:add_student' %}">
+        ➕ Add Student
     </a>
 
-    <a class="btn green" href="{% url 'add_student_model' %}">
-        📝 Add Student (ModelForm)
+    <a class="btn green" href="{% url 'Django:add_student_model' %}">
+        📝 Model Form
     </a>
 
-    <a class="btn orange" href="{% url 'course_list' %}">
-        📚 Courses CRUD
+    <a class="btn orange" href="{% url 'Django:course_list' %}">
+        📚 Courses
     </a>
 
 </div>
 
-</div>
-
-</body>
-</html>
+{% endblock %}
+```

@@ -1,22 +1,16 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Edit Course</title>
+{% extends 'base.html' %}
+
+{% block title %}
+Edit Course
+{% endblock %}
+
+{% block content %}
 
 <style>
 
-body{
-    background:#f4f6f9;
-    font-family:Arial;
-}
-
-.container{
-    width:500px;
-    margin:70px auto;
-}
-
 .card{
+    max-width:550px;
+    margin:auto;
     background:white;
     padding:30px;
     border-radius:12px;
@@ -26,18 +20,35 @@ body{
 h2{
     text-align:center;
     margin-bottom:25px;
+    color:#333;
 }
 
 form p{
-    margin-bottom:15px;
+    margin-bottom:18px;
 }
 
-input{
+label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:bold;
+    color:#555;
+}
+
+input,
+select,
+textarea{
     width:100%;
     padding:10px;
     border:1px solid #ccc;
     border-radius:8px;
     margin-top:5px;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    outline:none;
+    border-color:#2563eb;
 }
 
 button{
@@ -49,6 +60,7 @@ button{
     border-radius:8px;
     cursor:pointer;
     font-size:16px;
+    transition:.3s;
 }
 
 button:hover{
@@ -61,37 +73,47 @@ button:hover{
     margin-top:20px;
     text-decoration:none;
     color:#2563eb;
+    font-weight:bold;
+}
+
+.back:hover{
+    text-decoration:underline;
 }
 
 </style>
 
-</head>
-<body>
-
-<div class="container">
-
 <div class="card">
 
-<h2>✏️ Edit Course</h2>
+    <h2>✏️ Edit Course</h2>
 
-<form method="POST">
+    <form method="POST" id="editForm">
 
-{% csrf_token %}
-{{ form.as_p }}
+        {% csrf_token %}
 
-<button type="submit">
-    Save Changes
-</button>
+        {{ form.as_p }}
 
-</form>
+        <button type="submit">
+            💾 Save Changes
+        </button>
 
-<a class="back" href="{% url 'course_list' %}">
-    ← Back to Courses
-</a>
+    </form>
+
+    <a class="back" href="{% url 'Django:course_list' %}">
+        ← Back to Courses
+    </a>
 
 </div>
 
-</div>
+<script>
+document.getElementById("editForm").addEventListener("submit", function(event) {
 
-</body>
-</html>
+    const result = confirm("Are you sure you want to save the changes?");
+
+    if (!result) {
+        event.preventDefault();
+    }
+
+});
+</script>
+
+{% endblock %}

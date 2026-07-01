@@ -1,6 +1,8 @@
 from django.urls import path
 from . import views
 
+app_name = 'Django'
+
 urlpatterns = [
     path('add/', views.add_student, name='add_student'),
     path('add-model/', views.add_student_model, name='add_student_model'),

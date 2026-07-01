@@ -1,8 +1,9 @@
 from django.shortcuts import render, redirect
 from .forms import StudentForm, StudentModelForm, CourseForm
 from .models import Student, Course
+from django.contrib.auth.decorators import login_required
 
-
+@login_required
 def add_student(request):
 
     if request.method == "POST":
@@ -15,7 +16,7 @@ def add_student(request):
                 email=form.cleaned_data['email']
             )
 
-            return redirect('student_list')
+            return redirect('Django:student_list')
 
     else:
         form = StudentForm()
@@ -23,7 +24,7 @@ def add_student(request):
     return render(request, 'add_student.html', {'form': form})
 
 
-
+@login_required
 def add_student_model(request):
 
     if request.method == "POST":
@@ -31,27 +32,27 @@ def add_student_model(request):
 
         if form.is_valid():
             form.save()
-            return redirect('student_list')
+            return redirect('Django:student_list')
 
     else:
         form = StudentModelForm()
 
     return render(request, 'add_student_model.html', {'form': form})
 
-
+@login_required
 def student_list(request):
     students = Student.objects.all()
 
     return render(request,'student_list.html',{'students': students})
 
-
+@login_required
 def course_list(request):
     if request.method == "POST":
         form = CourseForm(request.POST)
 
         if form.is_valid():
             form.save()
-            return redirect("course_list")
+            return redirect("Django:course_list")
 
     else:
         form = CourseForm()
@@ -60,7 +61,7 @@ def course_list(request):
 
     return render(request, "course_list.html", {"form": form, "courses": courses})
 
-
+@login_required
 def edit_course(request, id):
     course = Course.objects.get(id=id)
 
@@ -69,19 +70,19 @@ def edit_course(request, id):
 
         if form.is_valid():
             form.save()
-            return redirect("course_list")
+            return redirect("Django:course_list")
 
     else:
         form = CourseForm(instance=course)
 
     return render(request, "edit_course.html", {"form": form})
 
-
+@login_required
 def delete_course(request, id):
     course = Course.objects.get(id=id)
     course.delete()
 
-    return redirect("course_list")
+    return redirect("Django:course_list")
 
 
 
